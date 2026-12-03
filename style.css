@@ -1147,3 +1147,21 @@ input { min-width: 0; }
 .public-section{margin-top:30px}.public-section h2{font-size:18px;margin-bottom:12px}.public-section h2 i{color:#c084fc}.public-portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.public-portfolio .portfolio-item{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
 .public-payment{display:grid;gap:8px}.public-payment-row{display:flex;justify-content:space-between;gap:16px;padding:12px;border-bottom:1px solid var(--border)}.public-payment-row span{color:var(--muted)}.public-payment-row strong{text-align:right;overflow-wrap:anywhere}.public-warning{font-size:12px;margin-top:10px}.public-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 @media(max-width:600px){.public-body{padding:18px 10px}.public-cover{height:170px}.public-main{padding:0 16px 22px}.public-avatar{width:108px;height:108px;margin-top:-54px}.public-identity h1{font-size:24px}.public-payment-row{display:grid;gap:4px}.public-payment-row strong{text-align:left}.public-link-row{flex-direction:column;align-items:stretch}.ai-message{max-width:95%}}
+
+
+/* DONUT V3.1 visual and interaction fixes */
+.profile-hero-media{position:relative;margin:0 0 18px;padding-bottom:2px}
+.profile-hero-media .profile-cover-display{width:100%;height:190px;min-height:190px;margin:0;border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,#28134c,#5b21b6 55%,#172554);background-size:cover;background-position:center;display:flex;align-items:flex-start;justify-content:flex-end;padding:14px;color:rgba(255,255,255,.78);font-size:11px;letter-spacing:2px;overflow:hidden}
+.profile-hero-media .profile-avatar{position:relative;z-index:2;margin:-62px auto 0;width:112px;height:112px;border:3px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(0,0,0,.32)}
+.profile-customize{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(168,85,247,.075));border:1px solid var(--border);border-radius:18px;box-shadow:inset 0 1px rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.12);backdrop-filter:blur(18px)}
+.profile-customize textarea,.profile-customize input[type=text],.profile-customize input[type=url],.profile-customize input[readonly],.form-stack input,.form-stack textarea,.form-stack select,.ai-chat-form textarea{background:rgba(18,12,36,.72)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:13px!important;padding:12px 14px!important;outline:none;font:inherit}
+.profile-customize textarea:focus,.profile-customize input:focus,.form-stack input:focus,.form-stack textarea:focus,.form-stack select:focus,.ai-chat-form textarea:focus{border-color:rgba(192,132,252,.75)!important;box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+.profile-customize textarea::placeholder,.profile-customize input::placeholder,.form-stack input::placeholder,.form-stack textarea::placeholder,.ai-chat-form textarea::placeholder{color:var(--muted)}
+.public-link-row{padding:9px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(120deg,rgba(91,42,143,.25),rgba(25,18,48,.48));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.public-link-row input{background:transparent!important;color:var(--text)!important;border:0!important;box-shadow:none!important;padding:10px!important;min-height:42px}
+.cover-hint{font-size:11px;margin:2px 0 10px}
+.ai-chat-form textarea{min-height:86px;resize:vertical}
+.ai-chat-form button{min-width:150px}
+.ai-hint{font-size:10px;text-align:right;margin-top:-4px}
+body.light .profile-customize textarea,body.light .profile-customize input[type=text],body.light .form-stack input,body.light .form-stack textarea,body.light .form-stack select,body.light .ai-chat-form textarea{background:rgba(255,255,255,.82)!important;color:var(--text)!important}
+@media(max-width:600px){.profile-hero-media .profile-cover-display{height:155px;min-height:155px}.profile-hero-media .profile-avatar{width:100px;height:100px;margin-top:-54px}.public-link-row{flex-direction:column;align-items:stretch}.public-link-row .small-btn{width:100%}}
