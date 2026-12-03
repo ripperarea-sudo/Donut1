@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONUT — Member Profile</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="public-body">
+<div class="stars"></div><div class="glow glow1"></div><div class="glow glow2"></div>
+<main class="public-shell">
+  <a class="public-brand" href="./index.html"><i class="bx bx-doughnut-chart"></i> DONUT<span>.</span></a>
+  <section id="publicLoading" class="content-card public-state"><i class="bx bx-loader-alt bx-spin"></i><h2>กำลังโหลดโปรไฟล์...</h2></section>
+  <section id="publicError" class="content-card public-state hidden"><i class="bx bx-error-circle"></i><h2>ไม่พบโปรไฟล์นี้</h2><p class="muted">เจ้าของบัญชีอาจปิดการแสดงผล หรือลิงก์ไม่ถูกต้อง</p><a class="primary-btn public-back" href="./index.html">กลับสู่ DONUT</a></section>
+  <article id="publicProfile" class="public-card hidden">
+    <div class="public-cover" id="publicCover"></div>
+    <div class="public-main">
+      <img id="publicAvatar" class="public-avatar" alt="รูปโปรไฟล์">
+      <div class="public-identity"><span class="member-badge"><i class="bx bx-check-circle"></i> DONUT MEMBER</span><h1 id="publicName">สมาชิก DONUT</h1><p id="publicBio"></p></div>
+      <section class="public-section"><h2><i class="bx bx-images"></i> ผลงาน</h2><div id="publicPortfolio" class="public-portfolio"></div></section>
+      <section class="public-section"><h2><i class="bx bx-chat"></i> ช่องทางการติดต่อ</h2><div id="publicContacts" class="contact-preview"></div></section>
+      <section class="public-section hidden" id="publicPaymentSection"><h2><i class="bx bx-credit-card"></i> ช่องทางการโอน</h2><div id="publicPayment" class="public-payment"></div><p class="muted public-warning">โปรดตรวจสอบชื่อบัญชีและข้อมูลก่อนโอนทุกครั้ง</p></section>
+    </div>
+  </article>
+  <footer class="public-footer">Powered by DONUT Member Space</footer>
+</main>
+<script type="module" src="public.js"></script>
+</body></html>

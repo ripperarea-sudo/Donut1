@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone 18 Pro Max Ultra</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,#252b40,#08090e 70%);
+ color:white;font-family:Inter,Arial,sans-serif;
+}
+.phone{
+ width:375px;height:790px;padding:7px;
+ border-radius:57px;
+ background:linear-gradient(130deg,#737780,#08090c,#454851,#090a0d);
+ box-shadow:0 0 0 2px #25262a,0 35px 100px #000;
+ position:relative;
+}
+.screen{
+ width:100%;height:100%;border-radius:49px;
+ overflow:hidden;position:relative;background:#080b17;
+}
+.wallpaper{
+ position:absolute;inset:-20px;
+ background:
+ radial-gradient(ellipse at 75% 25%,#b29ae9 0%,transparent 30%),
+ radial-gradient(ellipse at 20% 65%,#2785a8 0%,transparent 42%),
+ radial-gradient(ellipse at 80% 90%,#4e3b9b 0%,transparent 38%),
+ linear-gradient(145deg,#18233f,#070a16 75%);
+ animation:aurora 12s infinite alternate ease-in-out;
+}
+@keyframes aurora{
+ 0%{transform:scale(1) rotate(0);filter:hue-rotate(0)}
+ 100%{transform:scale(1.13) rotate(5deg);filter:hue-rotate(35deg)}
+}
+.status{
+ position:absolute;top:13px;left:25px;right:25px;
+ z-index:30;display:flex;justify-content:space-between;
+ font-size:12px;font-weight:600;
+}
+.island{
+ position:absolute;top:8px;left:50%;transform:translateX(-50%);
+ height:32px;width:110px;background:#000;
+ border:1px solid #25252a;border-radius:30px;
+ z-index:50;transition:.3s;cursor:pointer;
+ box-shadow:0 3px 10px #0008;
+}
+.island.expanded{width:270px;height:80px}
+.island-info{
+ display:none;text-align:center;padding:30px 10px 0;
+ font-size:11px;color:white;
+}
+.island.expanded .island-info{display:block}
+.page{
+ position:absolute;inset:0;z-index:5;
+ display:none;padding:65px 21px 35px;
+ overflow-y:auto;scrollbar-width:none;
+}
+.page.active{display:block;animation:appear .3s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#lock{
+ text-align:center;padding-top:135px;
+}
+.lock-date{font-size:14px;color:#eee}
+.lock-time{
+ font-size:83px;font-weight:300;
+ letter-spacing:-6px;margin:5px 0;
+}
+.lock-widget{
+ margin:25px auto;width:240px;padding:17px;
+ border:1px solid #ffffff35;border-radius:22px;
+ background:#ffffff17;backdrop-filter:blur(25px);
+}
+.unlock{
+ position:absolute;bottom:65px;left:0;width:100%;
+ font-size:12px;cursor:pointer;
+}
+.home-header{text-align:center}
+.home-header small{font-size:9px;letter-spacing:4px;opacity:.7}
+.home-clock{font-size:36px;font-weight:300;margin:5px}
+.widgets{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:24px;
+}
+.widget{
+ height:112px;padding:13px;border-radius:23px;
+ background:#ffffff19;border:1px solid #ffffff27;
+ backdrop-filter:blur(25px);
+ cursor:pointer;
+}
+.widget .emoji{font-size:25px}
+.widget strong{display:block;font-size:26px;font-weight:400;margin-top:3px}
+.widget small{font-size:10px;opacity:.7}
+.widget.wide{
+ grid-column:span 2;height:83px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.section-label{
+ margin:25px 0 13px;font-size:10px;
+ letter-spacing:2px;color:#d0d2e2;
+}
+.apps{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:23px 9px;
+}
+.app{text-align:center;font-size:10px;cursor:pointer}
+.app:active{transform:scale(.9)}
+.icon{
+ width:57px;height:57px;margin:0 auto 7px;
+ display:grid;place-items:center;border-radius:18px;
+ font-size:27px;
+ background:linear-gradient(145deg,#8e9fce,#303b67);
+ border:1px solid #ffffff40;
+ box-shadow:inset 0 1px 3px #ffffff80,0 7px 18px #0006;
+}
+.app:nth-child(3n) .icon{
+ background:linear-gradient(145deg,#c19be8,#56427d);
+}
+.app:nth-child(4n) .icon{
+ background:linear-gradient(145deg,#73b7c9,#315779);
+}
+.dock{
+ position:absolute;bottom:30px;left:14px;right:14px;
+ height:79px;border-radius:26px;
+ background:#ffffff25;border:1px solid #ffffff40;
+ backdrop-filter:blur(30px);
+ display:flex;align-items:center;justify-content:space-evenly;
+ z-index:15;
+}
+.dock .icon{margin:0}
+.homebar{
+ position:absolute;bottom:9px;left:50%;
+ transform:translateX(-50%);
+ width:115px;height:5px;border-radius:9px;
+ background:white;z-index:80;cursor:pointer;
+}
+h2{font-size:26px;margin-bottom:18px}
+.sub{font-size:12px;color:#bdc4d9;margin-bottom:18px}
+.card{
+ background:#ffffff17;border:1px solid #ffffff25;
+ border-radius:20px;padding:16px;margin-bottom:12px;
+ backdrop-filter:blur(22px);
+}
+button{
+ border:0;border-radius:13px;padding:12px 16px;
+ background:#7899ef;color:white;font-weight:600;cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.back{background:#ffffff20;margin-bottom:20px}
+input,textarea{
+ width:100%;padding:13px;border-radius:13px;
+ background:#ffffff16;border:1px solid #ffffff35;
+ color:white;outline:none;margin:7px 0;font:inherit;
+}
+textarea{height:150px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#ffffff80}
+.calc-display{
+ font-size:43px;text-align:right;padding:22px 5px;
+ min-height:90px;overflow:hidden;
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc-grid button{
+ height:57px;border-radius:50%;font-size:19px;background:#343c50;
+}
+.calc-grid .op{background:#7797e8}
+.calc-grid .special{background:#aeb5c5;color:#161922}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.game-grid button{height:85px;font-size:28px;background:#ffffff20}
+.album{
+ width:195px;height:195px;margin:25px auto;
+ display:grid;place-items:center;font-size:75px;
+ border-radius:28px;
+ background:linear-gradient(140deg,#d0a1ec,#537dc1,#171c43);
+ box-shadow:0 20px 40px #0007;
+}
+.center{text-align:center}
+.clock-big{text-align:center;font-size:60px;font-weight:300;margin:30px 0}
+#control{
+ z-index:35;background:#11182beF;
+ backdrop-filter:blur(30px);
+}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle{
+ padding:20px 13px;border-radius:20px;
+ background:#ffffff19;border:1px solid #ffffff25;
+ cursor:pointer;
+}
+.toggle.on{background:#547de0}
+.toggle span{font-size:25px}
+.toggle p{font-size:11px;margin-top:8px}
+#toast{
+ position:absolute;top:75px;left:50%;transform:translateX(-50%);
+ background:#28334b;padding:12px 18px;
+ border:1px solid #ffffff30;border-radius:20px;
+ z-index:100;display:none;font-size:12px;white-space:nowrap;
+}
+video{width:100%;border-radius:20px;background:#000}
+</style>
+<style>
+
+/* =================================
+   IPHONE 18 PRO MAX CONCEPT
+   BLACK TITANIUM EDITION
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 45%, #20283b, #050609 70%);
+}
+
+/* Bigger Pro Max body */
+.phone {
+    width: 365px;
+    height: 780px;
+    padding: 7px;
+
+    border-radius: 57px;
+
+    background: linear-gradient(
+        135deg,
+        #555961 0%,
+        #090a0d 15%,
+        #24262c 35%,
+        #050506 65%,
+        #51545b 90%,
+        #111216 100%
+    );
+
+    box-shadow:
+        0 0 0 1px #777b83,
+        0 0 0 3px #08090b,
+        inset 0 0 5px #ffffff50,
+        0 40px 100px #000,
+        0 0 60px #7189cf22;
+
+    transition: transform .4s ease;
+}
+
+/* Deep black glass screen */
+.screen {
+    border-radius: 50px;
+    background: #030407;
+    box-shadow: inset 0 0 15px #000;
+}
+
+/* More immersive wallpaper */
+.wallpaper {
+    background:
+        radial-gradient(
+            ellipse at 75% 20%,
+            #a18ed8 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 20% 65%,
+            #276e9f 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            #3c326e 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #101b33,
+            #060914 75%
+        );
+
+    animation: premiumWallpaper 12s ease-in-out infinite alternate;
+}
+
+@keyframes premiumWallpaper {
+    from {
+        filter: hue-rotate(0deg);
+        transform: scale(1);
+    }
+    to {
+        filter: hue-rotate(30deg);
+        transform: scale(1.1);
+    }
+}
+
+/* Dynamic Island */
+.island {
+    width: 112px;
+    height: 32px;
+    border: 1px solid #17191d;
+    box-shadow:
+        inset 0 1px 2px #ffffff15,
+        0 0 12px #000;
+}
+
+.island.expanded {
+    width: 240px;
+    height: 75px;
+    border-radius: 30px;
+}
+
+/* Bigger screen content */
+.page {
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+/* Premium icons */
+.icon {
+    width: 59px;
+    height: 59px;
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff80,
+        inset 0 -2px 4px #0005,
+        0 8px 20px #0007;
+
+    transition: transform .25s, filter .25s;
+}
+
+.icon:active {
+    transform: scale(.85);
+    filter: brightness(1.3);
+}
+
+/* Bigger dock */
+.dock {
+    height: 78px;
+    bottom: 31px;
+    border-radius: 27px;
+
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+
+    backdrop-filter: blur(30px);
+    box-shadow: 0 8px 30px #0005;
+}
+
+/* More premium cards */
+.card,
+.widget,
+.lock-weather {
+    background: linear-gradient(
+        135deg,
+        #ffffff20,
+        #ffffff08
+    );
+
+    border: 1px solid #ffffff25;
+    backdrop-filter: blur(25px);
+
+    box-shadow: inset 0 1px #ffffff15;
+}
+
+/* Side buttons black titanium */
+.side {
+    background: linear-gradient(
+        90deg,
+        #090a0d,
+        #737780,
+        #17181c
+    );
+
+    box-shadow: 0 0 3px #ffffff55;
+}
+
+/* Smooth page transition */
+.page.active {
+    animation: pageAppear .35s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Home indicator */
+.homebar {
+    width: 115px;
+    height: 5px;
+    bottom: 9px;
+    box-shadow: 0 0 8px #ffffff40;
+}
+
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="screen" id="screen">
+<div class="wallpaper"></div>
+
+<div class="status">
+<span id="statusTime">9:41</span>
+<span>●●● Wi-Fi ▰</span>
+</div>
+
+<div class="island" id="island" onclick="islandToggle()">
+<div class="island-info" id="islandInfo">♫ Music Player · Ready</div>
+</div>
+<div id="toast"></div>
+
+<!-- LOCK -->
+<section class="page active" id="lock">
+<div class="lock-date" id="date"></div>
+<div class="lock-time" id="lockTime">9:41</div>
+<div class="lock-widget">
+<div style="font-size:28px">☀️ 28°</div>
+<p class="sub">Mostly Sunny · Bangkok</p>
+<div>🔋 Battery 100%</div>
+</div>
+<div class="unlock" onclick="goHome()">↑<br>แตะเพื่อปลดล็อก</div>
+</section>
+
+<!-- HOME -->
+<section class="page" id="home">
+<div class="home-header">
+<small>BLACK TITANIUM EDITION</small>
+<div class="home-clock" id="homeTime">9:41</div>
+</div>
+<div class="widgets">
+<div class="widget" onclick="openApp('weather')">
+<span class="emoji">☀️</span>
+<strong>28°</strong>
+<small>Mostly Sunny</small>
+</div>
+<div class="widget" onclick="openApp('clock')">
+<span class="emoji">◷</span>
+<strong id="miniTime">9:41</strong>
+<small>Local Time</small>
+</div>
+<div class="widget wide" onclick="openApp('music')">
+<div><small>NOW PLAYING</small><strong style="font-size:17px">Midnight Dreams</strong><small>Demo Music Player</small></div>
+<span style="font-size:32px">♫</span>
+</div>
+</div>
+<div class="section-label">YOUR APPLICATIONS</div>
+<div class="apps" id="apps"></div>
+</section>
+
+<!-- APP LIBRARY -->
+<section class="page" id="library">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>App Library</h2>
+<input placeholder="Search applications" id="appSearch" oninput="filterApps()">
+<div class="apps" id="libraryApps"></div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="page" id="calculator">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Calculator</h2>
+<div class="calc-display" id="calcDisplay">0</div>
+<div class="calc-grid" id="calcGrid"></div>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="notes">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Notes</h2>
+<p class="sub">Your private notebook</p>
+<input id="noteTitle" placeholder="Title">
+<textarea id="noteText" placeholder="Start writing..."></textarea>
+<button onclick="saveNote()">Save Note</button>
+<h3 style="margin:22px 0 12px">Saved Notes</h3>
+<div id="savedNotes"></div>
+</section>
+
+<!-- GAME -->
+<section class="page" id="game">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Tic Tac Toe</h2>
+<p id="gameStatus" class="sub">Player X's turn</p>
+<div class="game-grid" id="gameGrid"></div>
+<button style="width:100%;margin-top:18px" onclick="resetGame()">New Game</button>
+</section>
+
+<!-- CLOCK -->
+<section class="page" id="clock">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Stopwatch</h2>
+<div class="card">
+<div class="clock-big" id="stopwatchDisplay">00:00.0</div>
+<div class="center">
+<button onclick="startWatch()" id="watchButton">Start</button>
+<button onclick="resetWatch()" style="background:#596174">Reset</button>
+</div>
+</div>
+</section>
+
+<!-- MUSIC -->
+<section class="page" id="music">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Music</h2>
+<div class="album">♫</div>
+<div class="center">
+<h3>Midnight Dreams</h3>
+<p class="sub">Luxury Demo Player</p>
+<button onclick="musicToggle()" id="musicButton">▶ Play</button>
+<p id="musicStatus" class="sub" style="margin-top:15px">Ready</p>
+</div>
+</section>
+
+<!-- CAMERA -->
+<section class="page" id="camera">
+<button class="back" onclick="stopCamera()">← Home</button>
+<h2>Camera</h2>
+<video id="video" autoplay playsinline></video>
+<div class="center" style="margin-top:15px">
+<button onclick="startCamera()">Open Camera</button>
+<button onclick="takePhoto()">Capture</button>
+</div>
+<canvas id="canvas" style="display:none"></canvas>
+<div id="photoResult" class="card" style="margin-top:15px"></div>
+</section>
+
+<!-- PHOTOS -->
+<section class="page" id="photos">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Photos</h2>
+<p class="sub">Captured images in this session</p>
+<div id="photoGallery"></div>
+</section>
+
+<!-- WEATHER -->
+<section class="page" id="weather">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Weather</h2>
+<div class="card center">
+<div style="font-size:65px;margin:15px">☀️</div>
+<div style="font-size:65px;font-weight:300">28°</div>
+<h3>Mostly Sunny</h3>
+<p class="sub">Demo weather data</p>
+</div>
+<div class="card">Humidity · 65%</div>
+<div class="card">Wind · 12 km/h</div>
+</section>
+
+<!-- STORE -->
+<section class="page" id="store">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>App Store</h2>
+<input id="storeSearch" placeholder="Search apps..." oninput="searchStore()">
+<div id="storeApps"></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<button class="back" onclick="goHome()">← Home</button>
+<h2>Settings</h2>
+<div class="card center">
+<div style="font-size:45px">⚙️</div>
+<h3>iPhone Pro Max</h3>
+<p class="sub">Black Titanium Concept</p>
+</div>
+<div class="card" onclick="showControl()">🎛️ Control Center</div>
+<div class="card" onclick="goLock()">🔒 Lock Screen</div>
+<div class="card" onclick="toggleTheme()">🌗 Change Display</div>
+<div class="card" onclick="notify('iPhone Simulator · Ultra Edition')">ℹ️ About</div>
+</section>
+
+<!-- CONTROL CENTER -->
+<section class="page" id="control">
+<h2>Control Center</h2>
+<div class="toggles" id="toggles"></div>
+<div class="card" style="margin-top:20px">
+☀️ Brightness
+<input type="range" min="30" max="120" value="100" oninput="screen.style.filter='brightness('+this.value+'%)'">
+</div>
+<button onclick="goHome()">Done</button>
+</section>
+
+<div class="dock" id="dock" style="display:none"></div>
+<div class="homebar" onclick="goHome()"></div>
+</div>
+</div>
+
+<script>
+const appList=[
+ ['📷','Camera','camera'],
+ ['🖼️','Photos','photos'],
+ ['⚙️','Settings','settings'],
+ ['🧮','Calculator','calculator'],
+ ['🎮','Games','game'],
+ ['🛍️','App Store','store'],
+ ['🎵','Music','music'],
+ ['☀️','Weather','weather'],
+ ['📝','Notes','notes'],
+ ['🕒','Clock','clock']
+];
+
+const screen=document.getElementById('screen');
+let current='lock',stream=null;
+
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add('active');
+ current=id;
+ document.getElementById('dock').style.display=id==='home'?'flex':'none';
+}
+
+function openApp(id){
+ show(id);
+ if(id==='notes')renderNotes();
+}
+function goHome(){show('home')}
+function goLock(){show('lock')}
+function showControl(){show('control')}
+
+function notify(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',1800);
+}
+
+function islandToggle(){
+ const el=document.getElementById('island');
+ el.classList.toggle('expanded');
+}
+
+function updateTime(){
+ const d=new Date();
+ const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ statusTime.textContent=t;
+ lockTime.textContent=t;
+ homeTime.textContent=t;
+ miniTime.textContent=t;
+ date.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+updateTime();setInterval(updateTime,1000);
+
+function appHTML(a){
+ return `<div class="app" onclick="openApp('${a[2]}')"><div class="icon">${a[0]}</div>${a[1]}</div>`;
+}
+apps.innerHTML=appList.slice(0,8).map(appHTML).join('');
+libraryApps.innerHTML=appList.map(appHTML).join('');
+dock.innerHTML=['📞','💬','🌐','🎵'].map((x,i)=>
+ `<div class="icon" onclick="${i===3?"openApp('music')":"notify('Demo application')"}">${x}</div>`
+).join('');
+
+function filterApps(){
+ const q=appSearch.value.toLowerCase();
+ libraryApps.innerHTML=appList.filter(a=>a[1].toLowerCase().includes(q)).map(appHTML).join('');
+}
+
+/* CALCULATOR */
+let expression='';
+const keys=['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','=','⌫'];
+calcGrid.innerHTML=keys.map(k=>
+ `<button class="${['÷','×','−','+','='].includes(k)?'op':''} ${['AC','±','%'].includes(k)?'special':''}" onclick="calcPress('${k}')">${k}</button>`
+).join('');
+
+function calcPress(k){
+ if(k==='AC')expression='';
+ else if(k==='⌫')expression=expression.slice(0,-1);
+ else if(k==='±')expression=String(-Number(expression||0));
+ else if(k==='='){
+  try{
+   let s=expression.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+   if(!/^[0-9+\-*/.()% ]+$/.test(s))throw 0;
+   let v=Function('"use strict";return ('+s+')')();
+   if(!Number.isFinite(v))throw 0;
+   expression=String(Number(v.toFixed(8)));
+  }catch{expression='Error'}
+ }
+ else if(k==='%')expression=String(Number(expression)/100);
+ else expression+=k;
+ calcDisplay.textContent=expression||'0';
+}
+
+/* NOTES */
+function getNotes(){
+ try{return JSON.parse(localStorage.getItem('ultraNotes')||'[]')}catch{return []}
+}
+function safeText(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function saveNote(){
+ const title=noteTitle.value.trim(),text=noteText.value.trim();
+ if(!title&&!text){notify('Write something first');return}
+ const notes=getNotes();
+ notes.unshift({title:title||'Untitled',text});
+ localStorage.setItem('ultraNotes',JSON.stringify(notes));
+ noteTitle.value='';noteText.value='';
+ renderNotes();notify('Note saved');
+}
+function renderNotes(){
+ savedNotes.innerHTML=getNotes().map((n,i)=>`
+ <div class="card"><b>${safeText(n.title)}</b>
+ <p style="font-size:12px;margin-top:8px;white-space:pre-wrap">${safeText(n.text)}</p>
+ <button style="margin-top:10px;background:#9c5360" onclick="deleteNote(${i})">Delete</button>
+ </div>`).join('')||'<p class="sub">No notes yet</p>';
+}
+function deleteNote(i){
+ const n=getNotes();n.splice(i,1);
+ localStorage.setItem('ultraNotes',JSON.stringify(n));renderNotes();
+}
+
+/* GAME */
+let board=Array(9).fill(''),turn='X',ended=false;
+function drawGame(){
+ gameGrid.innerHTML=board.map((v,i)=>`<button onclick="move(${i})">${v}</button>`).join('');
+}
+function move(i){
+ if(board[i]||ended)return;
+ board[i]=turn;
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=lines.some(l=>board[l[0]]&&board[l[0]]===board[l[1]]&&board[l[1]]===board[l[2]]);
+ if(win){gameStatus.textContent='Player '+turn+' wins!';ended=true}
+ else if(board.every(Boolean)){gameStatus.textContent='Draw!';ended=true}
+ else{turn=turn==='X'?'O':'X';gameStatus.textContent='Player '+turn+"'s turn"}
+ drawGame();
+}
+function resetGame(){
+ board=Array(9).fill('');turn='X';ended=false;
+ gameStatus.textContent="Player X's turn";drawGame();
+}
+resetGame();
+
+/* STOPWATCH */
+let elapsed=0,running=false,watchTimer;
+function updateWatch(){
+ let m=Math.floor(elapsed/60000);
+ let s=Math.floor(elapsed%60000/1000);
+ let d=Math.floor(elapsed%1000/100);
+ stopwatchDisplay.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d;
+}
+function startWatch(){
+ if(running){clearInterval(watchTimer);running=false;watchButton.textContent='Resume'}
+ else{
+  const start=Date.now()-elapsed;
+  watchTimer=setInterval(()=>{elapsed=Date.now()-start;updateWatch()},100);
+  running=true;watchButton.textContent='Pause';
+ }
+}
+function resetWatch(){
+ clearInterval(watchTimer);running=false;elapsed=0;
+ watchButton.textContent='Start';updateWatch();
+}
+
+/* MUSIC */
+let playing=false;
+function musicToggle(){
+ playing=!playing;
+ musicButton.textContent=playing?'Ⅱ Pause':'▶ Play';
+ musicStatus.textContent=playing?'Demo playback':'Paused';
+ islandInfo.textContent=playing?'♫ Now Playing · Midnight Dreams':'♫ Music Player · Paused';
+}
+
+/* CAMERA */
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia){notify('Use HTTPS or localhost');return}
+  stream=await navigator.mediaDevices.getUserMedia({video:true});
+  video.srcObject=stream;notify('Camera ready');
+ }catch(e){notify('Camera permission denied')}
+}
+function stopCamera(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=null;goHome();
+}
+function takePhoto(){
+ if(!stream||!video.videoWidth){notify('Open camera first');return}
+ canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ canvas.getContext('2d').drawImage(video,0,0);
+ const url=canvas.toDataURL('image/png');
+ const img=document.createElement('img');
+ img.src=url;img.style.width='100%';img.style.borderRadius='15px';
+ photoResult.replaceChildren(img);
+ const gallery=document.createElement('img');
+ gallery.src=url;gallery.style.width='100%';gallery.style.borderRadius='15px';
+ gallery.style.marginBottom='10px';
+ photoGallery.prepend(gallery);
+ notify('Photo captured');
+}
+
+/* STORE */
+const storeData=[['🧩','Puzzle World'],['🎨','Creative Studio'],['🧠','Brain Trainer'],['🌌','Space Explorer'],['🎹','Music Lab']];
+function renderStore(data=storeData){
+ storeApps.innerHTML=data.map(a=>`
+ <div class="card" style="display:flex;align-items:center;gap:12px">
+ <div class="icon" style="margin:0">${a[0]}</div>
+ <span style="flex:1;font-size:13px">${a[1]}</span>
+ <button onclick="notify('Demo app selected')">GET</button>
+ </div>`).join('')||'<p class="sub">No apps found</p>';
+}
+function searchStore(){
+ const q=storeSearch.value.toLowerCase();
+ renderStore(storeData.filter(a=>a[1].toLowerCase().includes(q)));
+}
+renderStore();
+
+/* CONTROL CENTER */
+toggles.innerHTML=[
+ ['✈️','Airplane Mode'],['📶','Wi-Fi'],['ᛒ','Bluetooth'],
+ ['🌙','Focus'],['🔒','Rotation'],['◉','AirDrop']
+].map(a=>`<div class="toggle" onclick="this.classList.toggle('on')"><span>${a[0]}</span><p>${a[1]}</p></div>`).join('');
+
+/* DISPLAY */
+let light=false;
+function toggleTheme(){
+ light=!light;
+ screen.style.filter=light?'brightness(1.3)':'brightness(1)';
+ notify('Display updated');
+}
+
+/* SWIPE */
+let sx=0,sy=0;
+screen.addEventListener('touchstart',e=>{
+ sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+},{passive:true});
+screen.addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].clientX-sx;
+ const dy=e.changedTouches[0].clientY-sy;
+ if(current==='lock'&&dy< -50)goHome();
+ else if(current==='home'&&dy< -60)showControl();
+ else if(current==='home'&&dx< -90)show('library');
+ else if(current==='control'&&dy>60)goHome();
+ else if(current!=='home'&&current!=='lock'&&current!=='control'&&dx>100)goHome();
+},{passive:true});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')goHome();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+
+/* =================================
+   IPHONE 18 PRO MAX CONCEPT
+   BLACK TITANIUM EDITION
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 45%, #20283b, #050609 70%);
+}
+
+/* Bigger Pro Max body */
+.phone {
+    width: 365px;
+    height: 780px;
+    padding: 7px;
+
+    border-radius: 57px;
+
+    background: linear-gradient(
+        135deg,
+        #555961 0%,
+        #090a0d 15%,
+        #24262c 35%,
+        #050506 65%,
+        #51545b 90%,
+        #111216 100%
+    );
+
+    box-shadow:
+        0 0 0 1px #777b83,
+        0 0 0 3px #08090b,
+        inset 0 0 5px #ffffff50,
+        0 40px 100px #000,
+        0 0 60px #7189cf22;
+
+    transition: transform .4s ease;
+}
+
+/* Deep black glass screen */
+.screen {
+    border-radius: 50px;
+    background: #030407;
+    box-shadow: inset 0 0 15px #000;
+}
+
+/* More immersive wallpaper */
+.wallpaper {
+    background:
+        radial-gradient(
+            ellipse at 75% 20%,
+            #a18ed8 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 20% 65%,
+            #276e9f 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            #3c326e 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #101b33,
+            #060914 75%
+        );
+
+    animation: premiumWallpaper 12s ease-in-out infinite alternate;
+}
+
+@keyframes premiumWallpaper {
+    from {
+        filter: hue-rotate(0deg);
+        transform: scale(1);
+    }
+    to {
+        filter: hue-rotate(30deg);
+        transform: scale(1.1);
+    }
+}
+
+/* Dynamic Island */
+.island {
+    width: 112px;
+    height: 32px;
+    border: 1px solid #17191d;
+    box-shadow:
+        inset 0 1px 2px #ffffff15,
+        0 0 12px #000;
+}
+
+.island.expanded {
+    width: 240px;
+    height: 75px;
+    border-radius: 30px;
+}
+
+/* Bigger screen content */
+.page {
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+/* Premium icons */
+.icon {
+    width: 59px;
+    height: 59px;
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff80,
+        inset 0 -2px 4px #0005,
+        0 8px 20px #0007;
+
+    transition: transform .25s, filter .25s;
+}
+
+.icon:active {
+    transform: scale(.85);
+    filter: brightness(1.3);
+}
+
+/* Bigger dock */
+.dock {
+    height: 78px;
+    bottom: 31px;
+    border-radius: 27px;
+
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+
+    backdrop-filter: blur(30px);
+    box-shadow: 0 8px 30px #0005;
+}
+
+/* More premium cards */
+.card,
+.widget,
+.lock-weather {
+    background: linear-gradient(
+        135deg,
+        #ffffff20,
+        #ffffff08
+    );
+
+    border: 1px solid #ffffff25;
+    backdrop-filter: blur(25px);
+
+    box-shadow: inset 0 1px #ffffff15;
+}
+
+/* Side buttons black titanium */
+.side {
+    background: linear-gradient(
+        90deg,
+        #090a0d,
+        #737780,
+        #17181c
+    );
+
+    box-shadow: 0 0 3px #ffffff55;
+}
+
+/* Smooth page transition */
+.page.active {
+    animation: pageAppear .35s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Home indicator */
+.homebar {
+    width: 115px;
+    height: 5px;
+    bottom: 9px;
+    box-shadow: 0 0 8px #ffffff40;
+}

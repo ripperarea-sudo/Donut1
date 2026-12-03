@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONUT - Member Space</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- หน้าเข้าสู่ระบบ -->
+<section id="authPage" class="auth-page">
+    <div class="auth-card">
+
+        <div class="logo"><i class='bx bx-doughnut-chart'></i></div>
+
+        <p class="welcome">ยินดีต้อนรับสู่โลกของเรา</p>
+        <h1>DONUT<span>.</span></h1>
+        <p class="subtitle" id="authSubtitle">เข้าสู่ระบบเพื่อเริ่มต้นการเดินทาง</p>
+
+        <form id="authForm">
+
+            <div class="input-group hidden" id="nameGroup">
+                <i class='bx bx-user'></i>
+                <input id="name" type="text" placeholder="ชื่อของคุณ" autocomplete="name">
+            </div>
+
+            <div class="input-group">
+                <i class='bx bx-envelope'></i>
+                <input id="email" type="email" placeholder="อีเมล" required autocomplete="email">
+            </div>
+
+            <div class="input-group">
+                <i class='bx bx-lock-alt'></i>
+                <input id="password" type="password" placeholder="รหัสผ่าน" required minlength="6" autocomplete="current-password">
+                <i class='bx bx-show toggle' id="togglePassword" role="button" tabindex="0" aria-label="แสดงรหัสผ่าน"></i>
+            </div>
+
+            <div class="auth-options" id="authOptions">
+                <label><input type="checkbox" id="remember" checked> จดจำการเข้าสู่ระบบ</label>
+                <a href="#" id="forgotPassword">ลืมรหัสผ่าน?</a>
+            </div>
+
+            <button class="primary-btn" id="submitBtn" type="submit">
+                <span id="submitText">เข้าสู่ระบบ</span>
+                <i class='bx bx-right-arrow-alt'></i>
+            </button>
+        </form>
+
+        <p class="switch-text">
+            <span id="switchLabel">ยังไม่มีบัญชี?</span>
+            <a href="#" id="switchMode">สมัครสมาชิก</a>
+        </p>
+
+        <p id="authMessage" class="message"></p>
+        <div class="auth-footer">✦ ระบบสมาชิก DONUT ✦</div>
+    </div>
+</section>
+
+<!-- หน้าหลังเข้าสู่ระบบ -->
+<section id="dashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class='bx bx-doughnut-chart'></i>
+            <span>DONUT<span class="purple">.</span></span>
+        </div>
+
+        <p class="menu-label">เมนูหลัก</p>
+
+        <button class="nav-item active" data-page="home">
+            <i class='bx bx-home-alt'></i> หน้าหลัก
+        </button>
+
+        <button class="nav-item" data-page="profile">
+            <i class='bx bx-user'></i> โปรไฟล์ของฉัน
+        </button>
+
+        <button class="nav-item" data-page="activity">
+            <i class='bx bx-list-check'></i> กิจกรรมของฉัน
+        </button>
+        <button class="nav-item" data-page="portfolio"><i class='bx bx-images'></i> ผลงาน</button>
+        <button class="nav-item" data-page="payment"><i class='bx bx-credit-card'></i> ช่องทางการโอน</button>
+        <button class="nav-item" data-page="contact"><i class='bx bx-chat'></i> ช่องทางการติดต่อ</button>
+        <button class="nav-item" data-page="ai"><i class='bx bx-bot'></i> DONUT AI</button>
+
+        <button class="nav-item" data-page="settings">
+            <i class='bx bx-cog'></i> ตั้งค่า
+        </button>
+
+        <button class="nav-item" data-page="iphone18">
+            <i class='bx bx-mobile-alt'></i> iPhone 18 Pro Max
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="mini-user">
+                <div class="avatar avatar-frame frame-neon" id="sideAvatar"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></div>
+                <div>
+                    <strong id="sideName">สมาชิก</strong>
+                    <small>สมาชิก DONUT</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <i class='bx bx-log-out'></i> ออกจากระบบ
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="top-caption">DONUT MEMBER SPACE</p>
+                <h2 id="pageTitle">หน้าหลัก</h2>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="themeBtn" title="เปลี่ยนธีม">
+                    <i class='bx bx-sun'></i>
+                </button>
+                <button class="top-avatar avatar-frame frame-neon" id="topAvatar" data-go="profile" aria-label="เปิดโปรไฟล์"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></button>
+            </div>
+        </header>
+
+        <!-- หน้าหลัก -->
+        <section class="page-section" id="homePage">
+
+            <button class="home-profile-chip" data-go="profile" type="button">
+                <div class="avatar avatar-frame frame-neon" id="homeAvatar"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></div>
+                <span><strong id="homeProfileName">สมาชิก DONUT</strong><small>โปรไฟล์ของคุณ · แตะเพื่อปรับแต่ง</small></span>
+                <i class='bx bx-chevron-right'></i>
+            </button>
+
+            <div class="hero">
+                <div>
+                    <p class="hero-tag">✦ YOUR PERSONAL SPACE ✦</p>
+                    <h1>สวัสดี, <span id="welcomeName">สมาชิก</span>!</h1>
+                    <p>ยินดีต้อนรับกลับสู่ DONUT พื้นที่ส่วนตัวของคุณ</p>
+                    <button class="hero-btn" data-go="profile">
+                        ดูโปรไฟล์ของฉัน <i class='bx bx-arrow-right'></i>
+                    </button>
+                </div>
+                <div class="hero-planet">
+                    <i class='bx bx-planet'></i>
+                </div>
+            </div>
+
+            <h3 class="section-title">ภาพรวมบัญชีของคุณ</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class='bx bx-user-check'></i></div>
+                    <p>สถานะสมาชิก</p>
+                    <h2>ACTIVE</h2>
+                    <small>บัญชีของคุณพร้อมใช้งาน</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class='bx bx-calendar-check'></i></div>
+                    <p>วันที่สมัคร</p>
+                    <h2 id="joinDate">-</h2>
+                    <small>วันที่สร้างบัญชี</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class='bx bx-shield-quarter'></i></div>
+                    <p>ระบบความปลอดภัย</p>
+                    <h2>SECURE</h2>
+                    <small>เชื่อมต่อ Firebase</small>
+                </div>
+            </div>
+
+            <h3 class="section-title">พื้นที่ของคุณ</h3>
+
+            <div class="feature-grid">
+                <button class="feature-card" data-go="profile">
+                    <i class='bx bx-id-card'></i>
+                    <strong>โปรไฟล์สมาชิก</strong>
+                    <span>ดูข้อมูลบัญชีของคุณ</span>
+                    <i class='bx bx-right-arrow-alt arrow'></i>
+                </button>
+
+                <button class="feature-card" data-go="activity">
+                    <i class='bx bx-task'></i>
+                    <strong>จัดการกิจกรรม</strong>
+                    <span>สร้างรายการสิ่งที่ต้องทำ</span>
+                    <i class='bx bx-right-arrow-alt arrow'></i>
+                </button>
+
+                <button class="feature-card" data-go="settings">
+                    <i class='bx bx-palette'></i>
+                    <strong>ปรับแต่งเว็บไซต์</strong>
+                    <span>เปลี่ยนรูปแบบการแสดงผล</span>
+                    <i class='bx bx-right-arrow-alt arrow'></i>
+                </button>
+
+                <button class="feature-card iphone-feature" data-go="iphone18">
+                    <i class='bx bx-mobile-alt'></i>
+                    <strong>iPhone 18 Pro Max</strong>
+                    <span>เปิดใช้งาน iPhone Simulator</span>
+                    <i class='bx bx-right-arrow-alt arrow'></i>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- หน้าโปรไฟล์ -->
+        <section class="page-section hidden" id="profilePage">
+
+            <div class="content-card profile-card">
+                <div class="profile-avatar avatar-frame frame-neon" id="profileAvatar"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></div>
+                <h2 id="profileName">สมาชิก DONUT</h2>
+                <p id="profileEmail">-</p>
+                <span class="member-badge"><i class='bx bx-check-circle'></i> สมาชิกที่ยืนยันตัวตนแล้ว</span>
+
+                <div class="profile-customize">
+                    <div class="profile-cover-display" id="profileCoverDisplay"><span>DONUT MEMBER</span></div>
+                    <h3>ปรับแต่งโปรไฟล์</h3>
+                    <p class="muted">เลือกรูปและกรอบที่จะแสดงบนหน้าหลักของ DONUT</p>
+                    <label class="upload-photo-btn" for="profilePhotoInput"><i class='bx bx-image-add'></i> เลือกรูปโปรไฟล์</label>
+                    <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                    <label class="upload-photo-btn cover-upload-btn" for="coverPhotoInput"><i class='bx bx-image'></i> เปลี่ยนรูปหน้าปก</label>
+                    <input id="coverPhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                    <div id="coverPreview" class="cover-preview"><span>ตัวอย่างรูปหน้าปก</span></div>
+                    <p id="imageUploadStatus" class="muted upload-status" role="status" aria-live="polite"></p>
+                    <label class="frame-label" for="avatarFrameSelect">กรอบโปรไฟล์</label>
+                    <select id="avatarFrameSelect" class="frame-select">
+                        <option value="neon">Neon Purple</option>
+                        <option value="gold">Royal Gold</option>
+                        <option value="ice">Arctic Ice</option>
+                        <option value="galaxy">Galaxy Aura</option>
+                    </select>
+                    <p class="muted frame-hint">รูปจะถูกย่อขนาดก่อนบันทึกลงบัญชี Firebase ของคุณ</p>
+                    <label class="field-label" for="profileBio">แนะนำตัวสั้น ๆ</label>
+                    <textarea id="profileBio" rows="3" maxlength="280" placeholder="เล่าเกี่ยวกับตัวคุณ..."></textarea>
+                    <label class="public-toggle">
+                        <input type="checkbox" id="publicProfileEnabled">
+                        <span><strong>เปิดหน้าโปรไฟล์สาธารณะ</strong><small>คนที่มีลิงก์จะเข้าชมโปรไฟล์ ผลงาน และช่องทางติดต่อของคุณได้</small></span>
+                    </label>
+                    <label class="public-toggle">
+                        <input type="checkbox" id="publicPaymentEnabled">
+                        <span><strong>แสดงช่องทางการโอนบนหน้าโปรไฟล์</strong><small>เปิดเฉพาะเมื่อคุณต้องการเผยแพร่ข้อมูลรับชำระเงิน</small></span>
+                    </label>
+                    <div class="public-link-row">
+                        <input id="publicProfileUrl" type="text" readonly placeholder="ลิงก์โปรไฟล์จะปรากฏเมื่อเปิดใช้งาน">
+                        <button class="small-btn" id="copyPublicProfile" type="button"><i class="bx bx-copy"></i> คัดลอกลิงก์</button>
+                    </div>
+                    <button class="primary-btn" id="savePublicProfile" type="button"><i class="bx bx-globe"></i> บันทึกการตั้งค่าโปรไฟล์สาธารณะ</button>
+                </div>
+
+                <div class="profile-details">
+                    <div><span>ชื่อสมาชิก</span><strong id="detailName">-</strong></div>
+                    <div><span>อีเมล</span><strong id="detailEmail">-</strong></div>
+                    <div><span>วันที่สมัคร</span><strong id="detailDate">-</strong></div>
+                    <div><span>สถานะ</span><strong class="green">กำลังใช้งาน</strong></div>
+                </div>
+
+                <button class="primary-btn" id="editNameBtn">
+                    <i class='bx bx-edit'></i> เปลี่ยนชื่อสมาชิก
+                </button>
+            </div>
+
+        </section>
+
+        <!-- หน้ากิจกรรม -->
+        <section class="page-section hidden" id="activityPage">
+
+            <div class="content-card">
+                <h3>✦ รายการกิจกรรมของฉัน</h3>
+                <p class="muted">สร้างรายการและติดตามสิ่งที่คุณต้องการทำ</p>
+
+                <div class="task-input">
+                    <input id="taskInput" type="text" placeholder="เพิ่มกิจกรรมใหม่...">
+                    <button id="addTask"><i class='bx bx-plus'></i> เพิ่ม</button>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty">ยังไม่มีกิจกรรม เริ่มเพิ่มรายการแรกของคุณได้เลย!</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="page-section hidden" id="portfolioPage">
+            <div class="content-card">
+                <h3><i class='bx bx-images'></i> ผลงานของฉัน</h3>
+                <p class="muted">เพิ่มและจัดการผลงานที่ต้องการแสดง</p>
+                <div class="form-stack">
+                    <input id="portfolioTitle" type="text" maxlength="80" placeholder="ชื่อผลงาน">
+                    <textarea id="portfolioDescription" rows="3" maxlength="500" placeholder="รายละเอียดผลงาน"></textarea>
+                    <button class="primary-btn" id="addPortfolioBtn" type="button"><i class='bx bx-plus'></i> เพิ่มผลงาน</button>
+                </div>
+                <div id="portfolioList" class="portfolio-list"><p class="empty">ยังไม่มีผลงาน</p></div>
+            </div>
+        </section>
+
+        <section class="page-section hidden" id="paymentPage">
+            <div class="content-card">
+                <h3><i class='bx bx-credit-card'></i> ช่องทางการโอน</h3>
+                <p class="muted">กรอกข้อมูลช่องทางรับชำระเงินที่ต้องการแสดง</p>
+                <div class="form-stack">
+                    <label class="field-label" for="paymentBank">เลือกธนาคาร / ผู้ให้บริการ</label>
+                    <select id="paymentBank">
+                        <option value="">เลือกช่องทางการรับเงิน</option>
+                        <optgroup label="ธนาคารพาณิชย์">
+                            <option>ธนาคารกรุงเทพ</option><option>ธนาคารกสิกรไทย</option><option>ธนาคารกรุงไทย</option>
+                            <option>ธนาคารไทยพาณิชย์</option><option>ธนาคารกรุงศรีอยุธยา</option><option>ธนาคารทหารไทยธนชาต (ttb)</option>
+                            <option>ธนาคารออมสิน</option><option>ธนาคารเพื่อการเกษตรและสหกรณ์การเกษตร (ธ.ก.ส.)</option>
+                            <option>ธนาคารอาคารสงเคราะห์</option><option>ธนาคารซีไอเอ็มบี ไทย</option><option>ธนาคารยูโอบี</option>
+                            <option>ธนาคารเกียรตินาคินภัทร</option><option>ธนาคารทิสโก้</option><option>ธนาคารแลนด์ แอนด์ เฮ้าส์</option>
+                            <option>ธนาคารไอซีบีซี (ไทย)</option><option>ธนาคารไทยเครดิต</option>
+                        </optgroup>
+                        <optgroup label="ธนาคารต่างประเทศและสาขาในไทย">
+                            <option>ธนาคารแห่งประเทศจีน (ไทย)</option><option>ธนาคารสแตนดาร์ดชาร์เตอร์ด (ไทย)</option>
+                            <option>ธนาคารซูมิโตโม มิตซุย</option><option>ธนาคารมิซูโฮ</option>
+                            <option>ธนาคารดอยซ์แบงก์</option><option>ธนาคารเจพีมอร์แกน</option>
+                            <option>ธนาคารแห่งอเมริกา</option><option>ธนาคารต่างประเทศอื่น ๆ</option>
+                        </optgroup>
+                        <optgroup label="ช่องทางดิจิทัล">
+                            <option>พร้อมเพย์ (PromptPay)</option><option>TrueMoney Wallet</option><option>เป๋าตัง</option>
+                            <option>LINE Pay</option><option>อื่นๆ</option>
+                        </optgroup>
+                    </select>
+                    <input id="paymentBankOther" class="hidden" type="text" maxlength="100" placeholder="ระบุธนาคารหรือผู้ให้บริการ">
+                    <input id="paymentName" type="text" maxlength="100" placeholder="ชื่อบัญชี">
+                    <input id="paymentNumber" type="text" maxlength="50" placeholder="เลขบัญชี / PromptPay">
+                    <textarea id="paymentNote" rows="3" maxlength="300" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"></textarea>
+                    <button class="primary-btn" id="savePaymentBtn" type="button"><i class='bx bx-save'></i> บันทึกช่องทางการโอน</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section hidden" id="contactPage">
+            <div class="content-card">
+                <h3><i class='bx bx-chat'></i> ช่องทางการติดต่อ</h3>
+                <p class="muted">ใส่ชื่อผู้ใช้หรือลิงก์สำหรับให้คนอื่นติดต่อคุณ</p>
+                <div class="form-stack">
+                    <input id="contactFacebook" type="url" placeholder="ลิงก์ Facebook เช่น https://facebook.com/ชื่อบัญชี">
+                    <input id="contactLine" type="text" maxlength="100" placeholder="LINE ID หรือ LINE link">
+                    <input id="contactInstagram" type="text" maxlength="100" placeholder="Instagram username หรือ URL">
+                    <button class="primary-btn" id="saveContactBtn" type="button"><i class='bx bx-save'></i> บันทึกช่องทางติดต่อ</button>
+                </div>
+                <div id="contactPreview" class="contact-preview"></div>
+            </div>
+        </section>
+
+        <!-- DONUT AI -->
+        <section class="page-section hidden" id="aiPage">
+            <div class="content-card ai-panel">
+                <div class="ai-heading"><div class="ai-brand"><i class="bx bx-bot"></i></div><div><h3>DONUT AI</h3><p class="muted">ผู้ช่วยอัจฉริยะสำหรับถาม ตอบ และช่วยคิด</p></div></div>
+                <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"><div class="ai-message assistant">สวัสดีครับ ผม DONUT AI มีอะไรให้ช่วยวันนี้ครับ?</div></div>
+                <form id="aiChatForm" class="ai-chat-form">
+                    <textarea id="aiChatInput" rows="2" maxlength="2000" placeholder="พิมพ์ข้อความที่ต้องการถาม..." required></textarea>
+                    <button class="primary-btn" id="aiSendBtn" type="submit"><i class="bx bx-send"></i> ส่งข้อความ</button>
+                </form>
+                <p class="muted ai-disclaimer">AI อาจตอบผิดพลาดได้ โปรดตรวจสอบข้อมูลสำคัญก่อนนำไปใช้ ห้ามส่งรหัสผ่านหรือข้อมูลลับ</p>
+            </div>
+        </section>
+
+        <!-- หน้าตั้งค่า -->
+        <section class="page-section hidden" id="settingsPage">
+
+            <div class="content-card">
+                <h3>ตั้งค่าเว็บไซต์</h3>
+                <p class="muted">ปรับแต่งประสบการณ์การใช้งาน DONUT</p>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>ธีมสว่าง / ธีมมืด</strong>
+                        <p>เปลี่ยนรูปแบบสีของเว็บไซต์</p>
+                    </div>
+                    <button class="small-btn" id="settingThemeBtn">เปลี่ยนธีม</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>ข้อมูลบัญชี</strong>
+                        <p>ตรวจสอบข้อมูลสมาชิกของคุณ</p>
+                    </div>
+                    <button class="small-btn" data-go="profile">ดูข้อมูล</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>ออกจากระบบ</strong>
+                        <p>สิ้นสุดการใช้งานบัญชีนี้</p>
+                    </div>
+                    <button class="small-btn danger" id="settingLogout">ออกจากระบบ</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- iPhone 18 Pro Max เป็นแอปแยกภายใน DONUT -->
+        <section class="page-section hidden" id="iphone18Page">
+            <div class="iphone-launch-header">
+                <div>
+                    <p class="hero-tag">✦ DONUT MINI APP ✦</p>
+                    <h2>iPhone 18 Pro Max Ultra</h2>
+                    <p class="muted">เปิดประสบการณ์จำลอง iPhone ในพื้นที่แอปแยก</p>
+                </div>
+                <button class="small-btn" data-go="home"><i class='bx bx-arrow-back'></i> กลับหน้าหลัก</button>
+            </div>
+            <div class="iphone-app-shell">
+                <iframe id="iphone18Frame" src="./index18.html" title="iPhone 18 Pro Max Simulator" loading="lazy" allow="camera; autoplay"></iframe>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            ✦ DONUT MEMBER SPACE · YOUR WORLD, YOUR STYLE ✦
+        </footer>
+
+    </main>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
