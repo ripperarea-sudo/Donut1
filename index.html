@@ -94,6 +94,11 @@
         <button class="nav-item" data-page="contact"><i class='bx bx-chat'></i> ช่องทางการติดต่อ</button>
         <button class="nav-item" data-page="ai"><i class='bx bx-bot'></i> DONUT AI</button>
 
+        <button class="nav-item" data-page="arcade"><i class='bx bx-joystick'></i> DONUT Arcade</button>
+        <button class="nav-item" data-page="pet"><i class='bx bx-heart-circle'></i> DONUT Pet</button>
+        <button class="nav-item" data-page="social"><i class='bx bx-group'></i> Social & Friends</button>
+        <button class="nav-item" data-page="store"><i class='bx bx-store'></i> ร้านค้า & ของสะสม</button>
+        <button class="nav-item" data-page="quests"><i class='bx bx-trophy'></i> ภารกิจ & อันดับ</button>
         <button class="nav-item" data-page="settings">
             <i class='bx bx-cog'></i> ตั้งค่า
         </button>
@@ -220,10 +225,8 @@
         <section class="page-section hidden" id="profilePage">
 
             <div class="content-card profile-card">
-                <div class="profile-hero-media">
-                    <div class="profile-cover-display" id="profileCoverDisplay"><span>DONUT MEMBER</span></div>
-                    <div class="profile-avatar avatar-frame frame-neon" id="profileAvatar"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></div>
-                </div>
+                <div class="profile-cover-display" id="profileCoverDisplay"><span>DONUT MEMBER</span></div>
+                <div class="profile-avatar avatar-frame frame-neon" id="profileAvatar"><i class='bx bx-user avatar-fallback'></i><img class="avatar-image" alt="" aria-hidden="true"></div>
                 <h2 id="profileName">สมาชิก DONUT</h2>
                 <p id="profileEmail">-</p>
                 <span class="member-badge"><i class='bx bx-check-circle'></i> สมาชิกที่ยืนยันตัวตนแล้ว</span>
@@ -235,7 +238,7 @@
                     <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
                     <label class="upload-photo-btn cover-upload-btn" for="coverPhotoInput"><i class='bx bx-image'></i> เปลี่ยนรูปหน้าปก</label>
                     <input id="coverPhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-                    <p class="muted cover-hint">ตัวอย่างหน้าปกแสดงอยู่ด้านหลังรูปโปรไฟล์ด้านบน</p>
+                    <div id="coverPreview" class="cover-preview"><span>ตัวอย่างรูปหน้าปก</span></div>
                     <p id="imageUploadStatus" class="muted upload-status" role="status" aria-live="polite"></p>
                     <label class="frame-label" for="avatarFrameSelect">กรอบโปรไฟล์</label>
                     <select id="avatarFrameSelect" class="frame-select">
@@ -336,6 +339,7 @@
                         </optgroup>
                     </select>
                     <input id="paymentBankOther" class="hidden" type="text" maxlength="100" placeholder="ระบุธนาคารหรือผู้ให้บริการ">
+                    <input id="paymentName" type="text" maxlength="100" placeholder="ชื่อบัญชี">
                     <input id="paymentNumber" type="text" maxlength="50" placeholder="เลขบัญชี / PromptPay">
                     <textarea id="paymentNote" rows="3" maxlength="300" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)"></textarea>
                     <button class="primary-btn" id="savePaymentBtn" type="button"><i class='bx bx-save'></i> บันทึกช่องทางการโอน</button>
@@ -357,16 +361,39 @@
             </div>
         </section>
 
+        <!-- DONUT V4 ULTIMATE -->
+        <section class="page-section hidden" id="arcadePage">
+          <div class="content-card v4-hero"><span class="v4-kicker">DONUT ULTIMATE EXPERIENCE</span><h2>DONUT ARCADE 🍩</h2><p class="muted">เล่นเกมสั้น ๆ สะสม XP และเหรียญ DONUT</p><div class="v4-stats"><div><b id="v4Coins">0</b><small>DONUT COINS</small></div><div><b id="v4Xp">0</b><small>XP</small></div><div><b id="v4Level">1</b><small>LEVEL</small></div></div></div>
+          <div class="v4-grid">
+            <article class="content-card"><h3>🧠 เกมจับคู่ภาพ</h3><p class="muted">จับคู่สัญลักษณ์ให้ครบภายในจำนวนครั้งที่น้อยที่สุด</p><div id="memoryGame" class="memory-grid"></div><p id="memoryStatus" class="muted">กดเริ่มเกมเพื่อเล่น</p><button class="primary-btn" id="startMemory" type="button">เริ่มเกมจับคู่</button></article>
+            <article class="content-card"><h3>⚡ เกมทดสอบความไว</h3><p class="muted">กดปุ่มเมื่อสัญญาณเปลี่ยนเป็นสีเขียว</p><div id="reactionPad" class="reaction-pad">กดเริ่มเพื่อทดสอบ</div><button class="primary-btn" id="startReaction" type="button">เริ่มทดสอบ</button></article>
+          </div>
+        </section>
+        <section class="page-section hidden" id="petPage">
+          <div class="content-card pet-card"><div class="pet-emoji" id="petEmoji">🐣</div><span class="v4-kicker">YOUR LITTLE COMPANION</span><h2 id="petName">โดนัทน้อย</h2><p class="muted">เลเวล <b id="petLevel">1</b> · ความสุข <b id="petHappy">70</b>% · พลังงาน <b id="petEnergy">70</b>%</p><div class="pet-actions"><button class="small-btn" id="petFeed" type="button">🍓 ให้อาหาร (10 เหรียญ)</button><button class="small-btn" id="petPlay" type="button">🎾 เล่นด้วยกัน</button><button class="small-btn" id="petRename" type="button">✏️ ตั้งชื่อ</button></div></div>
+          <div class="content-card"><h3>🎒 คอลเลกชัน</h3><p class="muted">ไอเท็มที่ซื้อจากร้านค้าจะปรากฏในคอลเลกชันของคุณ</p><div id="collectionList" class="collection-list"></div></div>
+        </section>
+        <section class="page-section hidden" id="socialPage">
+          <div class="content-card"><h3>👥 หาเพื่อน DONUT</h3><p class="muted">ค้นหาสมาชิกด้วยรหัสสมาชิก Firebase UID (ไม่ต้องเปิดเผยอีเมล)</p><div class="v4-inline"><input id="friendEmail" type="email" placeholder="วางรหัสสมาชิก UID"><button class="primary-btn" id="sendFriendRequest" type="button">ส่งคำขอ</button></div><div id="friendList" class="v4-list"></div></div>
+          <div class="content-card"><h3>💬 Community Feed</h3><p class="muted">แชร์ไอเดีย ข่าวสาร หรือผลงานกับสมาชิก DONUT</p><textarea id="postText" rows="3" maxlength="500" placeholder="วันนี้อยากแชร์อะไร... (ไม่เกิน 500 ตัวอักษร)"></textarea><button class="primary-btn" id="publishPost" type="button">โพสต์ลงชุมชน</button><div id="communityFeed" class="v4-list"></div></div>
+        </section>
+        <section class="page-section hidden" id="storePage">
+          <div class="content-card"><h3>🛍️ DONUT STORE</h3><p class="muted">ใช้เหรียญที่ได้จากเกมและภารกิจแลกของตกแต่ง</p><div id="storeItems" class="v4-grid"></div></div>
+        </section>
+        <section class="page-section hidden" id="questsPage">
+          <div class="content-card"><h3>🎯 ภารกิจของฉัน</h3><p class="muted">ทำกิจกรรมเพื่อรับ XP และเหรียญ (จำกัดรางวัลตามภารกิจ)</p><div id="questList" class="v4-list"></div></div>
+          <div class="content-card"><h3>🏆 กระดานอันดับ</h3><p class="muted">อันดับจาก XP ของสมาชิกที่เลือกเข้าร่วม</p><div id="leaderboard" class="v4-list"></div></div>
+        </section>
+
         <!-- DONUT AI -->
         <section class="page-section hidden" id="aiPage">
             <div class="content-card ai-panel">
                 <div class="ai-heading"><div class="ai-brand"><i class="bx bx-bot"></i></div><div><h3>DONUT AI</h3><p class="muted">ผู้ช่วยอัจฉริยะสำหรับถาม ตอบ และช่วยคิด</p></div></div>
                 <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"><div class="ai-message assistant">สวัสดีครับ ผม DONUT AI มีอะไรให้ช่วยวันนี้ครับ?</div></div>
-                <div id="aiChatForm" class="ai-chat-form">
+                <form id="aiChatForm" class="ai-chat-form">
                     <textarea id="aiChatInput" rows="2" maxlength="2000" placeholder="พิมพ์ข้อความที่ต้องการถาม..." required></textarea>
-                    <button class="primary-btn" id="aiSendBtn" type="button"><i class="bx bx-send"></i> ส่งข้อความ</button>
-                    <p class="muted ai-hint">กด Ctrl + Enter เพื่อส่งข้อความได้ด้วย</p>
-                </div>
+                    <button class="primary-btn" id="aiSendBtn" type="submit"><i class="bx bx-send"></i> ส่งข้อความ</button>
+                </form>
                 <p class="muted ai-disclaimer">AI อาจตอบผิดพลาดได้ โปรดตรวจสอบข้อมูลสำคัญก่อนนำไปใช้ ห้ามส่งรหัสผ่านหรือข้อมูลลับ</p>
             </div>
         </section>
