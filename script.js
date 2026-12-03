@@ -34,6 +34,21 @@ let currentUser = null;
 let isRegister = false;
 let memberData = {};
 let activeUpload = false;
+let memberDataReady = false;
+
+function withFirestoreTimeout(promise, label = "Firestore", ms = 20000) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = window.setTimeout(() => {
+        const error = new Error(`${label} ใช้เวลานานเกิน 20 วินาที ตรวจสอบอินเทอร์เน็ตและ Firestore Rules แล้วลองใหม่`);
+        error.code = "deadline-exceeded";
+        reject(error);
+      }, ms);
+    })
+  ]).finally(() => window.clearTimeout(timer));
+}
 
 function notify(message) {
   const toast = $("toast");
@@ -49,9 +64,14 @@ function friendlyError(error) {
     "storage/unauthorized": "Firebase Storage ปฏิเสธสิทธิ์ ตรวจสอบ Storage Rules ให้ UID ตรงกับผู้ใช้ที่เข้าสู่ระบบ",
     "storage/bucket-not-found": "ไม่พบ Storage Bucket โปรดตรวจสอบ Firebase Storage และชื่อ Bucket",
     "storage/no-default-bucket": "โปรเจกต์ยังไม่ได้เปิด Firebase Storage",
-    "storage/retry-limit-exceeded": "อัปโหลดไม่สำเร็จเนื่องจากเครือข่ายขัดข้อง ลองใหม่อีกครั้ง",
+    "storage/retry-limit-exceeded": "อัปโหลดไม่สำเร็จเนื่องจากเครือข่ายขัดข้องหรือ Firebase ติดต่อไม่ได้ ลองเปลี่ยนเครือข่ายแล้วอัปโหลดใหม่",
+    "storage/canceled": "การอัปโหลดถูกยกเลิก กรุณาลองใหม่",
+    "storage/unknown": "Firebase Storage เกิดข้อผิดพลาดชั่วคราว ตรวจสอบ Bucket และ Storage Rules",
+    "storage/invalid-checksum": "ไฟล์ที่ส่งไม่สมบูรณ์ กรุณาเลือกรูปแล้วอัปโหลดใหม่",
     "permission-denied": "ไม่มีสิทธิ์เข้าถึงข้อมูล โปรดตรวจสอบ Firestore Rules",
     "unavailable": "บริการ Firebase ยังไม่พร้อมใช้งาน กรุณาลองใหม่",
+    "deadline-exceeded": "Firestore ไม่ตอบกลับภายใน 20 วินาที ตรวจสอบอินเทอร์เน็ต, Firestore Rules และสถานะ Firebase แล้วลองใหม่",
+    "network-request-failed": "เชื่อมต่อเครือข่ายไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต",
     "auth/unauthorized-domain": "โดเมนนี้ยังไม่ได้รับอนุญาตใน Firebase Authentication",
     "functions/internal": "DONUT AI หรือ Cloud Function เกิดข้อผิดพลาดที่ฝั่งเซิร์ฟเวอร์ ตรวจสอบ Logs ของ askDonutAI และ Secret GEMINI_API_KEY",
     "functions/permission-denied": "บัญชีนี้ไม่มีสิทธิ์เรียกใช้บริการดังกล่าว",
@@ -218,30 +238,52 @@ function compressImage(file, maxEdge = 1500, quality = 0.84) {
 }
 function uploadBlobWithProgress(blob, path) {
   return new Promise((resolve, reject) => {
+    if (!navigator.onLine) {
+      reject(new Error("อุปกรณ์ไม่ได้เชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบ Wi-Fi หรือเครือข่ายมือถือ"));
+      return;
+    }
     const task = uploadBytesResumable(storageRef(storage, path), blob, {
       contentType: "image/jpeg",
       cacheControl: "public,max-age=3600"
     });
-    const timeout = window.setTimeout(() => {
-      task.cancel();
-      reject(new Error("หมดเวลาการอัปโหลด ตรวจสอบการเชื่อมต่อและ Firebase Storage"));
-    }, 90000);
-    task.on("state_changed", snapshot => {
-      const percent = Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100);
-      setImageStatus(`กำลังอัปโหลด ${percent}%`);
-    }, error => {
-      clearTimeout(timeout);
+    // ใช้ inactivity timeout แทนการจำกัดเวลารวม เพื่อรองรับเครือข่ายช้า
+    let settled = false;
+    let timeout = null;
+    const clearUploadTimer = () => { if (timeout) window.clearTimeout(timeout); };
+    const fail = error => {
+      if (settled) return;
+      settled = true;
+      clearUploadTimer();
       reject(error);
+    };
+    const resetUploadTimer = () => {
+      clearUploadTimer();
+      timeout = window.setTimeout(() => {
+        task.cancel();
+        fail(new Error("การอัปโหลดไม่มีความคืบหน้านานเกิน 3 นาที ตรวจสอบอินเทอร์เน็ตและ Firebase Storage Bucket/Rules แล้วลองใหม่"));
+      }, 180000);
+    };
+    resetUploadTimer();
+    task.on("state_changed", snapshot => {
+      resetUploadTimer();
+      const percent = snapshot.totalBytes ? Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100) : 0;
+      const stateText = snapshot.state === "paused" ? "หยุดชั่วคราว" : "กำลังอัปโหลด";
+      setImageStatus(`${stateText} ${percent}%`);
+    }, error => {
+      fail(error);
     }, async () => {
-      clearTimeout(timeout);
-      try { resolve(await getDownloadURL(task.snapshot.ref)); }
-      catch (error) { reject(error); }
+      if (settled) return;
+      clearUploadTimer();
+      try {
+        const url = await getDownloadURL(task.snapshot.ref);
+        if (!settled) { settled = true; resolve(url); }
+      } catch (error) { fail(error); }
     });
   });
 }
 async function saveMemberData(patch) {
   if (!currentUser) throw new Error("กรุณาเข้าสู่ระบบใหม่");
-  await setDoc(doc(db, "users", currentUser.uid), { ...patch, updatedAt: new Date().toISOString() }, { merge: true });
+  await withFirestoreTimeout(setDoc(doc(db, "users", currentUser.uid), { ...patch, updatedAt: new Date().toISOString() }, { merge: true }), "บันทึกข้อมูลสมาชิก");
   memberData = { ...memberData, ...patch };
 }
 async function handleImageSelection(input, kind) {
@@ -344,15 +386,16 @@ $("addPortfolioBtn")?.addEventListener("click", async () => {
   const title = titleInput?.value.trim() || "";
   const description = descriptionInput?.value.trim() || "";
   if (!currentUser) return notify("กรุณาเข้าสู่ระบบก่อนเพิ่มผลงาน");
+  if (!memberDataReady) return notify("ระบบกำลังโหลดข้อมูลสมาชิก กรุณารอสักครู่แล้วลองใหม่");
   if (!title) { titleInput?.focus(); return notify("กรุณากรอกชื่อผลงานก่อน"); }
   if (button.disabled) return;
   button.disabled = true;
   const oldLabel = button.innerHTML;
   button.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> กำลังบันทึก...";
   try {
-    const latest = await getDoc(doc(db, "users", currentUser.uid));
-    const saved = latest.exists() ? latest.data() : memberData;
-    const existing = Array.isArray(saved.portfolio) ? saved.portfolio : [];
+    // ใช้ข้อมูลสมาชิกที่โหลดไว้แล้ว ไม่ยิง getDoc ซ้ำก่อนบันทึก
+    // เพราะ getDoc ที่รอเครือข่ายอาจทำให้ปุ่มค้างโดยไม่มี feedback
+    const existing = Array.isArray(memberData.portfolio) ? memberData.portfolio : [];
     const items = [...existing, { title, description, createdAt: new Date().toISOString() }].slice(-50);
     await saveMemberData({ portfolio: items });
     renderPortfolio(items);
@@ -445,8 +488,10 @@ $("copyPublicProfile")?.addEventListener("click", async () => {
 
 // Load member data
 async function loadMemberData(user) {
-  const snapshot = await getDoc(doc(db, "users", user.uid));
+  memberDataReady = false;
+  const snapshot = await withFirestoreTimeout(getDoc(doc(db, "users", user.uid)), "โหลดข้อมูลสมาชิก");
   memberData = snapshot.exists() ? snapshot.data() : {};
+  memberDataReady = true;
   applyAvatarImage(memberData.avatarUrl || "");
   applyCoverImage(memberData.coverUrl || "");
   applyFrame(memberData.avatarFrame || "neon");
@@ -488,6 +533,8 @@ onAuthStateChanged(auth, user => {
   if (user) showDashboard(user);
   else {
     currentUser = null;
+    memberDataReady = false;
+    memberData = {};
     $("dashboard").classList.add("hidden");
     $("authPage").classList.remove("hidden");
   }
